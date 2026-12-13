@@ -1,0 +1,14 @@
+# Environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+catboost_info/
+notebooks/catboost_info/
+
+# Competition data (DrivenData terms) — download it yourself, see README
+Data/
+*.zip
+
+# Generated artifacts (regenerate by running the notebooks)
+models/
+reports/modeling_run.log

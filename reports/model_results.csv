@@ -1,0 +1,9 @@
+,cv_micro_f1,cv_micro_f1_std,cv_macro_f1,minutes,holdout_micro_f1,holdout_macro_f1
+Blend (LGB 0.8 / CatBoost 0.2),0.7507,0.0022,0.7016,,0.7552,0.7079
+LightGBM (deep),0.7501,0.0019,0.7013,7.0719,0.7552,0.7079
+LightGBM (medium),0.7499,0.0022,0.701,2.9045,,
+LightGBM ordinal regression,0.7485,0.0013,0.6981,7.6916,,
+LightGBM (shallow),0.7479,0.0015,0.6987,0.8789,,
+CatBoost,0.7474,0.0014,0.6972,20.6104,0.7524,0.7037
+Logistic regression,0.7347,0.0004,0.6725,0.7164,,
+Baseline (majority class),0.5689,0.0,0.2417,0.0027,,

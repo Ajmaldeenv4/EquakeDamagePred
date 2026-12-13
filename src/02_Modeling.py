@@ -364,8 +364,10 @@ pd.concat([res.round(4), ho.round(4).rename(columns=lambda c: "holdout_" + c)], 
   .to_csv(REPORTS / "model_results.csv")
 
 # %% [markdown]
-# **Reading the confusion matrix.** Most errors are between *adjacent* grades (1↔2, 2↔3);
-# confusing grade 1 with grade 3 is rare, so the model respects the ordering of damage. Grade 2
+# **Reading the confusion matrix.** Most errors are between *adjacent* grades (1↔2, 2↔3).
+# Confusing grade 1 with grade 3 is rare: 65 grade-1 buildings (1.3%) were predicted as
+# grade 3, and 109 grade-3 buildings (0.6%) as grade 1, together ≈1.4% of all errors. The model
+# therefore respects the ordering of damage. Grade 2
 # is predicted best; grade 1 has the lowest recall because it is the minority class and many
 # low-damage buildings look like medium-damage ones on paper.
 
@@ -413,10 +415,21 @@ savefig("14_shap_grade3_summary")
 
 # %% [markdown]
 # **Interpretation (grade-3 SHAP).** Red points to the right mean "high feature value pushes
-# the building towards destruction". The geographic damage-share encodings dominate (where the
-# building is), followed by construction features — mud-mortar stone superstructure, the
-# foundation/roof/floor types, cement-mortar brick and RC (pushing *away* from grade 3), age,
-# and building size/height. This matches the univariate findings of Task 1.
+# the building towards destruction". The sub-region damage encodings (`geo_level_3/2`) dominate.
+# Next come:
+# - **ground floor type** and **foundation type**: the uncommon codes (grey, far left) pull
+#   strongly away from grade 3;
+# - **age**: older pushes towards destruction;
+# - **mud-mortar stone**: a small push towards destruction;
+# - **cement-mortar brick**: a strong push away from destruction;
+# - **roof type**, **footprint area** (larger is safer) and **secondary use** (safer).
+#
+# In mean |SHAP| over all classes, `age` ranks 3rd overall. The key asymmetry is shown in the
+# table below: once location is known, the *protective* construction types have large effects
+# (foundation `i` −1.03, ground floor `v` −0.81, roof `x` −0.56, cement brick −0.54,
+# engineered RC −0.36). The common vulnerable defaults add only a little (mud-mortar stone
+# +0.06, foundation `r` +0.07), because they are the norm almost everywhere. This matches the
+# Task 1 findings.
 
 # %%
 def shap_effect(col, value):

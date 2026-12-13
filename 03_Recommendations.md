@@ -21,8 +21,20 @@ authorities they advise. Each one is tied to a specific finding in the data.
 > **Caveat.** The data is observational, so these are associations rather than proven
 > causes. Building type is partly confounded with location (for example, urban areas have
 > more concrete buildings). The model's SHAP analysis estimates each feature's effect
-> *with location held in the model*. The construction effects stay large and point the same
-> way, which strengthens the conclusions. Categorical codes in the data are obfuscated, so the
+> *with location held in the model*. Every construction effect keeps the same direction, but
+> the sizes differ. The *protective* features stay strongly protective even after location
+> is accounted for. Their SHAP pushes away from grade 3 are:
+>
+> - foundation `i`: −1.03
+> - ground floor `v`: −0.81
+> - roof `x`: −0.56
+> - cement-mortar brick: −0.54
+> - engineered RC: −0.36
+>
+> The *vulnerable* defaults (mud-mortar stone +0.06, foundation `r` +0.07) add only a little
+> extra risk once location is known, because they are the norm almost everywhere. The safest
+> reading is therefore: **upgrading to the better construction types is what lowers
+> damage.** Categorical codes in the data are obfuscated, so the
 > recommendations name them by code (e.g. foundation `r`).
 
 ---
@@ -84,8 +96,11 @@ model's most important construction features.
 ## 4. Limit the height of load-bearing masonry
 
 **Finding.** Severe damage rose from **26% (1 storey) to 32% (2) to 44% (3 storeys)**.
-Buildings with 4 or more storeys were *less* damaged (about 23–25%), but only because 38% of
-them are cement-brick or RC, against 11% of shorter buildings.
+The peak at 3 storeys is not just a materials mix-up: it holds *within* pure mud-mortar stone
+masonry, where severe damage is **48.5% at 3 storeys**, against 35% at 2 and 40% at 1.
+Buildings with 4 or more storeys were *less* damaged overall (about 23–25%), largely because
+38% of them are cement-brick or RC, against 11% of shorter buildings. The few 4+ storey
+masonry buildings were still at about 36%.
 
 **Recommendations**
 - In high-hazard zones, **cap unreinforced or mud masonry at 1–2 storeys**. Allow 3 or more
@@ -107,7 +122,8 @@ one of the model's top non-geographic features.
 
 **Finding.** The final model (Task 2) predicts the damage grade with a hold-out micro-F1 of
 **0.755** (macro-F1 **0.708**), against 0.569 for always predicting
-"medium". Almost all of its errors are between *adjacent* grades.
+"medium". Its errors are almost all between *adjacent* grades. On the hold-out set, only 1.3%
+of low-damage buildings were predicted as destroyed, and 0.6% the other way round.
 
 **Recommendations**
 - **Before an earthquake:** score every building in a region to create a **vulnerability
@@ -145,7 +161,7 @@ records have a placeholder age of 995.
 | 1 | Retrofit and stop building mud-mortar stone/adobe | 76% of stock; 38–47% nearly destroyed vs 1.8% for engineered RC |
 | 2 | Use cement mortar instead of mud mortar | Severe damage 30.6% → 5.6% (brick), 38.2% → 14.2% (stone) |
 | 3 | Better foundations and rigid floors/roofs | Foundation `r` 37.9% vs `i` 2.1%; roof `x` / floor `v`/`s` about 5% |
-| 4 | Cap masonry height at 2 storeys | 3-storey masonry worst (44% severe) |
+| 4 | Cap masonry height at 2 storeys | 3-storey masonry worst (48.5% severe within mud-stone masonry) |
 | 5 | Microzonation and regional prioritisation | Regional severe-damage share from 8.6% to 81% |
 | 6 | Inspect old buildings | Low-damage share falls from 21% (new) to 1.5% (51–100 yrs) |
 | 7 | Model-based triage and vulnerability maps | Hold-out micro-F1 0.755 vs 0.569 baseline |

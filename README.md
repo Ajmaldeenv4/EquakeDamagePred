@@ -15,7 +15,9 @@ surveyed by Kathmandu Living Labs and Nepal's Central Bureau of Statistics.
 | 2. Predictive model | [`notebooks/02_Modeling.ipynb`](notebooks/02_Modeling.ipynb) · [HTML report](reports/02_Modeling.html) · [`src/predict.py`](src/predict.py) |
 | 3. Recommendations to seismologists | [`03_Recommendations.md`](03_Recommendations.md) |
 
-Figures are saved in [`figures/`](figures). The notebook sources (jupytext percent format)
+The notebooks render directly on GitHub. The HTML reports are code-free versions; download
+them and open them in a browser, because GitHub shows `.html` files as source code. Figures
+are saved in [`figures/`](figures). The notebook sources (jupytext percent format)
 are in [`src/`](src).
 
 ## Key results
@@ -49,7 +51,8 @@ Micro-F1 is the competition metric, and for this problem it equals accuracy.
 All gradient-boosting variants score within about 0.003 of each other. The blend's CV
 advantage is smaller than the variation between folds, and on the hold-out set it gives no
 net gain (it changes about 1% of predictions). LightGBM alone is an equally good, simpler
-option. The model's errors are almost always between adjacent grades. Per-class hold-out
+option. The model's errors are almost always between adjacent grades: only 174 of 52,121
+hold-out buildings were confused between grade 1 and grade 3. Per-class hold-out
 recall is 0.56 for grade 1, 0.85 for grade 2 and 0.65 for grade 3.
 
 ## Reproduce

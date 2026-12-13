@@ -208,9 +208,9 @@ savefig("04_floors_age_damage_mix")
 # - **Damage rises from 1 to 3 floors, then falls**: grade-3 share is 26% for 1 floor, 32% for
 #   2 and peaks at **44% for 3-storey buildings**; 1-storey buildings have the most grade 1
 #   (22%). Buildings with 4+ floors are *less* damaged (≈23–25% grade 3) because they are much
-#   more often cement-brick/RC (38% vs 11% for ≤3 floors) — tall buildings are only safe when
-#   they are built from engineered materials. **Three-storey load-bearing masonry is the
-#   riskiest height.**
+#   more often cement-brick/RC (38% vs 11% for ≤3 floors). Within pure mud-mortar stone masonry
+#   the 3-storey peak remains (48.5% grade 3, against 35% at 2 storeys and 40% at 1).
+#   **Three-storey load-bearing masonry is the riskiest height.**
 # - **Damage rises with age**: grade-1 share falls steadily from 21% (0–5 yrs) to 1.5%
 #   (51–100 yrs), and grade-3 share rises from 25% to ≈38–39% after 30 years — older stock
 #   reflects older practices and deterioration. `age = 995` buildings behave like ~10-year-old

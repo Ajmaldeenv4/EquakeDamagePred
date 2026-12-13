@@ -468,5 +468,26 @@ print("Saved:", MODELS / "damage_grade_model.joblib")
 
 # %% [markdown]
 # ## 12. Summary
-# The results table, chosen model and hold-out scores are printed above and saved in
-# `reports/model_results.csv`; the written summary is in `README.md`.
+#
+# | Model | CV micro-F1 | CV macro-F1 | Hold-out micro-F1 | Hold-out macro-F1 |
+# |---|---|---|---|---|
+# | Majority-class baseline | 0.569 | 0.242 | | |
+# | Logistic regression | 0.735 | 0.673 | | |
+# | LightGBM (deep — best of 3) | 0.750 | 0.701 | 0.755 | 0.708 |
+# | LightGBM ordinal + thresholds | 0.749 | 0.698 | | |
+# | CatBoost | 0.747 | 0.697 | 0.752 | 0.704 |
+# | **Blend LGB 0.8 / CatBoost 0.2 (final)** | **0.751** | **0.702** | **0.755** | **0.708** |
+#
+# - All gradient-boosting variants are within ≈0.003 of each other. The blend wins in CV by a
+#   margin smaller than one fold standard deviation. On the hold-out set it changes ≈1% of
+#   LightGBM's predictions with no net gain, so **LightGBM alone is an equally good, simpler
+#   choice**.
+# - The model scores **micro-F1 0.755 against 0.569 for the baseline**. CV and hold-out agree
+#   closely, which indicates no overfitting or leakage.
+# - Per-class hold-out recall: grade 1 = 0.56, grade 2 = 0.85, grade 3 = 0.65. Errors are almost
+#   always between adjacent grades. Up-weighting grade 1 by 1.3 raises its recall to 0.62 at a
+#   cost of 0.0002 micro-F1.
+# - **Main drivers (SHAP).** First, geography (sub-region damage encodings). Then age,
+#   mud-mortar stone, foundation type, ground and upper floor types, roof type and footprint
+#   area. Cement-mortar brick, engineered RC, foundation `i`, roof `x` and ground floor `v` all
+#   push predictions strongly away from grade 3 and towards grade 1.

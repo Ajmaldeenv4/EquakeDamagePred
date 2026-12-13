@@ -46,6 +46,12 @@ target-encoded inside each fold, so no labels leak into training.
 
 Micro-F1 is the competition metric, and for this problem it equals accuracy.
 
+All gradient-boosting variants score within about 0.003 of each other. The blend's CV
+advantage is smaller than the variation between folds, and on the hold-out set it gives no
+net gain (it changes about 1% of predictions). LightGBM alone is an equally good, simpler
+option. The model's errors are almost always between adjacent grades. Per-class hold-out
+recall is 0.56 for grade 1, 0.85 for grade 2 and 0.65 for grade 3.
+
 ## Reproduce
 
 1. Download `train_values.csv` and `train_labels.csv` from the

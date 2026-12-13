@@ -51,8 +51,10 @@ the model's top features.
 destroyed. Plain stone (47%) and adobe/mud (37%) were also worse than average. Engineered RC
 had only **1.8%** near-destruction, and cement-mortar brick 5.6%. For the *same* unit
 material, switching mud mortar for cement mortar cut severe damage from **30.6% → 5.6%
-(brick)** and **38.2% → 14.2% (stone)**. In the model, mud-mortar stone is the most important
-construction feature pushing a building towards grade 3.
+(brick)** and **38.2% → 14.2% (stone)**. In the model, mud-mortar stone is the top
+superstructure material by SHAP importance, ranking just behind location and age.
+Cement-mortar brick and engineered RC push predictions strongly away from grade 3, even
+with location held in the model.
 
 **Recommendations**
 - In building codes for seismic zones, **stop permitting load-bearing mud-mortar masonry for

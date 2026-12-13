@@ -1,4 +1,4 @@
-# 🏚️ Earthquake Damage Prediction — 2015 Gorkha (Nepal) Earthquake
+# Earthquake Damage Prediction — 2015 Gorkha (Nepal) Earthquake
 
 Predicting how badly a building was damaged in the 2015 Gorkha earthquake, from **where it
 stands and how it was built**. The project also explains which factors drive the damage and
